@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>認証ページ</title>
+  <!-- Google reCAPTCHA スクリプトを読み込む -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>アクセス認証</h1>
+  <p>チェックを入れて「進む」を押してください。</p>
+
+  <!-- reCAPTCHA チェックボックス -->
+  <div class="g-recaptcha" data-sitekey="6Le7p0ouAAAAABmnmLOmTc7vKL3hoWjdeYDtUfkH"></div>
+
+  <button type="button" onclick="checkAndGo()">index.html へ進む</button>
+
+  <script>
+    function checkAndGo() {
+      // reCAPTCHA の応答トークンを取得
+      const response = grecaptcha.getResponse();
+
+      if (response.length === 0) {
+        alert("「私はロボットではありません」にチェックを入れてください。");
+        return;
+      }
+
+      // 認証成功時に index.html へ移動
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
